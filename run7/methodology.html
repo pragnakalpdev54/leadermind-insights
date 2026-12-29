@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methodology in plain language</title><style>
+:root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--pri:#2563eb}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#0f172a,#1e3a8a 60%,#6d28d9);color:#fff;padding:26px 32px 18px}
+header .crumb a{color:#bfdbfe;text-decoration:none;font-size:13px}header h1{margin:6px 0 4px;font-size:26px}
+header p{margin:0;color:#cbd5e1;font-size:15px;max-width:900px}
+.badge{display:inline-block;background:rgba(255,255,255,.16);border-radius:99px;padding:2px 10px;font-size:12px;margin-right:6px}
+nav{background:#fff;border-bottom:1px solid var(--line);padding:8px 32px;display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+nav a{font-size:13px;color:var(--mut);text-decoration:none;padding:5px 10px;border-radius:8px}nav a:hover{background:var(--bg)}
+nav a.on{background:var(--pri);color:#fff}nav .sep{width:1px;background:var(--line);margin:0 4px}@media(max-width:800px){nav{flex-wrap:nowrap;overflow-x:auto}nav a{white-space:nowrap}header{padding:18px}main{padding:0 12px}}
+main{max-width:1280px;margin:20px auto 60px;padding:0 24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.how{background:#eff6ff;border-color:#bfdbfe;font-size:14px;line-height:1.5}.how b{color:#1e3a8a}
+.card h2{margin:0 0 10px;font-size:16px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tools input,.tools select{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px}
+.tools input{flex:1;min-width:200px}.tools button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer}
+.tools button:hover{background:var(--bg)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}th{background:#f8fafc;text-align:left;padding:9px 12px;cursor:pointer;white-space:nowrap;user-select:none;border-bottom:1px solid var(--line)}
+th:hover{background:#eef2f7}td{padding:8px 12px;border-bottom:1px solid #f1f5f9}tr:hover td{background:#f8fafc}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pg{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--mut);flex-wrap:wrap;gap:8px}
+.pg .b button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;margin-left:4px;cursor:pointer}
+.pg .b button:disabled{opacity:.4;cursor:default}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;background:#dcfce7;color:#166534}.pill.no{background:#f1f5f9;color:#64748b}
+
+dl{margin:0}dt{font-weight:600;margin-top:14px}dd{margin:4px 0 0 0;color:#334155;line-height:1.55;font-size:14px}</style></head><body>
+<header><div class="crumb"><a href="index.html">← all graphs · run 7</a></div>
+<h1>How the analysis works — plain language</h1><p>Every technical term used in these results, explained without math.</p>
+<div style="margin-top:10px"><span class="badge">reference</span></div></header>
+<nav><a href="index.html">Overview</a></nav>
+<main>
+<div class="card"><h2>The five stages</h2><dl>
+<dt>M1 — Group drivers</dt><dd>If we split leaders into groups (for example the most narcissistic sixth vs everyone else), can a model tell the groups apart from their measurable traits — and which traits does it rely on? This tests whether group membership carries a consistent psychological signature.</dd>
+<dt>M2 — Personal dynamics</dt><dd>Leaders change over time — their careers have shape (direction, volatility, reversals). This stage asks how much of that shape is predictable from personality and context. The score is R²: the share of real differences explained. Zero means no better than guessing the average; negative means worse than guessing — an honest null.</dd>
+<dt>M3 — Interactions</dt><dd>Sometimes a trait only matters in combination — for example conscientiousness may matter only in profitable companies. This stage tests variable pairs for interaction strength (the H-statistic: how much of the outcome's pattern is non-additive). Crucially, every candidate is then re-tested against shuffled noise; only pairs stronger than 95% of pure noise count as significant.</dd>
+<dt>M4 — Leader types</dt><dd>Do leaders cluster into natural types? The machine tries grouping at every granularity and measures separation quality (silhouette score: 0 means no separation at all, 1 means perfect separation; real types need roughly 0.3 or more).</dd>
+<dt>M5 — Composite measures</dt><dd>Can arithmetic combinations of measurements — ratios, differences, products — predict business outcomes? In the latest run, validation is strict: leaders are split in half before anything begins; formulas are discovered on one half and tested once on the other. A formula validates only if it predicts those unseen leaders better than 99% of what the identical procedure achieves on deliberately shuffled nonsense data (the placebo benchmark), better than every one of its own ingredients alone, and beyond a minimum effect size. Ingredients are placed on a shared scale before combining, and outcomes are mathematically robust to extreme outlier companies.</dd>
+</dl></div>
+<div class="card"><h2>Terms you will see</h2><dl>
+<dt>H-statistic</dt><dd>Interaction strength, 0 to 1. Above ~0.3 is a strong interaction. Values are only meaningful alongside the significance flag.</dd>
+<dt>Significant / beats noise</dt><dd>The pattern is stronger than what random shuffling of the data produces 95% of the time. It is a noise filter, not proof of causation.</dd>
+<dt>Placebo validation</dt><dd>The same idea as drug trials: the entire analysis is re-run on deliberately meaningless shuffled data, and a result only counts if it beats what that nonsense data achieves. In the latest run, composite formulas additionally prove themselves on leaders the analysis never saw during discovery — a 50/50 split by person, fixed before anything begins.</dd>
+<dt>R² (R-squared)</dt><dd>Share of real-world differences explained. 0.10 means 10% — modest but real for human-behavior data. Negative means the prediction is worse than guessing the average.</dd>
+<dt>Balanced accuracy / chance</dt><dd>How often the model correctly assigns leaders to groups, adjusted so random guessing scores the grey baseline. Blue beyond grey is the real signal.</dd>
+<dt>Silhouette</dt><dd>How cleanly separated groups are. Near zero means everyone overlaps everyone — a continuum.</dd>
+<dt>Validated formula</dt><dd>A composite measure that predicts an outcome better than its own ingredients do alone. Replication across multiple outcomes is what separates signal from luck.</dd>
+<dt>Permutation importance</dt><dd>How much the model's accuracy drops when one measurement is scrambled — the practical meaning of "this trait mattered".</dd>
+</dl></div>
+<div class="card"><h2>How much confidence each result deserves</h2><dl>
+<dt>Strongest</dt><dd>Findings replicated across independent runs (the leadership continuum; the honest predictability ceiling of career direction) and formulas validated across multiple business outcomes.</dd>
+<dt>Moderate</dt><dd>Significant interactions — real statistical signal, but a noise filter is not causation, and many are context-specific by nature.</dd>
+<dt>Weakest / handle with care</dt><dd>Any single-run, single-outcome result; subgroup accuracies where the group's own defining trait was available to the model (marked circular); ratio formulas dividing by small values, which amplify noise.</dd>
+</dl></div>
+</main></body></html>
