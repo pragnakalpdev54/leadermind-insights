@@ -1,0 +1,42 @@
+{
+ "4": {
+  "run_id": 4,
+  "method_version": 4,
+  "m5_candidates": 110,
+  "m5_validated": 12,
+  "m5_outcomes": 4,
+  "m5_psych": 0,
+  "m5_best_r2": 0.0,
+  "m3_sig": 0
+ },
+ "6": {
+  "run_id": 6,
+  "method_version": 5,
+  "m5_candidates": 433,
+  "m5_validated": 146,
+  "m5_outcomes": 11,
+  "m5_psych": 43,
+  "m5_best_r2": 0.0,
+  "m3_sig": 286
+ },
+ "7": {
+  "run_id": 7,
+  "method_version": 6,
+  "m5_candidates": 306,
+  "m5_validated": 5,
+  "m5_outcomes": 1,
+  "m5_psych": 5,
+  "m5_best_r2": 0.0385,
+  "m3_sig": 190
+ },
+ "8": {
+  "run_id": 8,
+  "method_version": 7,
+  "m5_candidates": 323,
+  "m5_validated": 22,
+  "m5_outcomes": 6,
+  "m5_psych": 14,
+  "m5_best_r2": 0.0665,
+  "m3_sig": 190
+ }
+}
