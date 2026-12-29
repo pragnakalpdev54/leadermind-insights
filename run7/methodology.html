@@ -2,7 +2,7 @@
 <title>How the analysis works — plain language — run 7</title><style>
 :root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--pri:#2563eb}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(120deg,#0f172a,#1e3a8a 60%,#6d28d9);color:#fff;padding:26px 32px 18px}
+header{background:linear-gradient(120deg,#0f172a,#1e3a8a 60%,#6d28d9);color:#fff;padding:20px 32px 16px;border-left:1px solid rgba(255,255,255,.08)}
 header .crumb a{color:#bfdbfe;text-decoration:none;font-size:13px}header h1{margin:6px 0 4px;font-size:26px}
 header p{margin:0;color:#cbd5e1;font-size:15px;max-width:900px}
 .badge{display:inline-block;background:rgba(255,255,255,.16);border-radius:99px;padding:2px 10px;font-size:12px;margin-right:6px}
@@ -36,6 +36,12 @@ a,th,summary,button,.g,.sb-link,[onclick]{cursor:pointer}
 .wrap{display:flex;min-height:100vh}
 aside.sb{width:264px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow-y:auto;padding:16px 12px 40px}
 .content{flex:1;min-width:0}
+.sb-brand{background:linear-gradient(135deg,#0f172a,#1e3a8a 55%,#6d28d9);color:#fff;margin:-16px -12px 12px;padding:20px 16px 16px;border-bottom:3px solid #facc15}
+.sb-brand a{text-decoration:none;color:#fff}
+.sb-brand-title{display:block;font-size:19px;font-weight:800;letter-spacing:.01em;line-height:1.1}
+.sb-brand-sub{display:block;font-size:11.5px;color:#c7d2fe;margin-top:2px;letter-spacing:.04em}
+.sb-brand-run{display:inline-block;margin-top:10px;background:rgba(255,255,255,.16);border-radius:99px;padding:2px 12px;font-size:12px;font-weight:600}
+.sb-brand-back{display:block;font-size:11px;color:#93c5fd;margin-top:5px}
 .sb-home{display:inline-block;font-size:13px;color:var(--pri);text-decoration:none;font-weight:600;margin-bottom:4px}
 .sb-run{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;margin:2px 0 8px;padding:0 8px}
 .sb-stage{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;margin:16px 0 4px;padding:0 8px;border-top:1px solid var(--line);padding-top:12px}
@@ -44,12 +50,13 @@ aside.sb{width:264px;flex-shrink:0;background:#fff;border-right:1px solid var(--
 .sb-link.on{background:var(--pri);color:#fff;font-weight:600}
 @media(max-width:900px){
 .wrap{flex-direction:column}
-aside.sb{width:100%;height:auto;position:static;border-right:none;border-bottom:1px solid var(--line);padding:10px 12px}
+aside.sb{width:100%;height:auto;position:static;border-right:none;border-bottom:1px solid var(--line);padding:0 12px 10px}
+.sb-brand{margin:0 -12px 10px}
 .sb-stage{margin:8px 0 2px;padding-top:6px}
 main{padding:0 12px}
 }
 dl{margin:0}dt{font-weight:600;margin-top:14px}dd{margin:4px 0 0 0;color:#334155;line-height:1.55;font-size:14px}</style></head><body>
-<div class="wrap"><aside class="sb"><a class="sb-home" href="../index.html">&larr; All runs</a><div class="sb-run">run 7 — pages</div><a href="index.html" class="sb-link"><b>Run home</b></a><div class="sb-stage">★ · Orientation</div><a href="run_overview.html" class="sb-link">Run overview — headline findings</a><a href="methodology.html" class="sb-link on">How the analysis works — plain language</a><div class="sb-stage">M1 · Group drivers</div><a href="m1_accuracy_vs_chance.html" class="sb-link">Group separation vs chance</a><a href="m1_drivers_by_group.html" class="sb-link">What distinguishes each group</a><div class="sb-stage">M2 · Personal dynamics</div><a href="m2_predictability.html" class="sb-link">How predictable is personal change</a><a href="m2_effect_curves.html" class="sb-link">Shape of each trait's effect</a><div class="sb-stage">M3 · Interactions</div><a href="m3_interaction_network.html" class="sb-link">Interaction network</a><a href="m3_strength_heatmap.html" class="sb-link">Interaction strength heatmap</a><a href="m3_family_matrix.html" class="sb-link">Which families interact</a><div class="sb-stage">M4 · Leader types</div><a href="m4_membership_continuum.html" class="sb-link">Leader-type membership</a><a href="m4_silhouette_sweep.html" class="sb-link">Separation by number of types</a><div class="sb-stage">M5 · Composite measures</div><a href="m5_operators.html" class="sb-link">Which operators work</a><a href="m5_replication.html" class="sb-link">Do formulas replicate</a><a href="m5_validated_by_outcome.html" class="sb-link">Validated formulas per outcome</a><a href="m5_top_formulas.html" class="sb-link">Top composite formulas</a><a href="m5_formula_families.html" class="sb-link">What the formulas combine</a></aside><div class="content">
+<div class="wrap"><aside class="sb"><div class="sb-brand"><a href="../index.html"><span class="sb-brand-title">LeaderMind</span><span class="sb-brand-sub">data-mining insights</span><span class="sb-brand-back">&larr; all runs</span></a><span class="sb-brand-run">run 7</span></div><a href="index.html" class="sb-link"><b>Run home</b></a><div class="sb-stage">★ · Orientation</div><a href="run_overview.html" class="sb-link">Run overview — headline findings</a><a href="methodology.html" class="sb-link on">How the analysis works — plain language</a><div class="sb-stage">M1 · Group drivers</div><a href="m1_accuracy_vs_chance.html" class="sb-link">Group separation vs chance</a><a href="m1_drivers_by_group.html" class="sb-link">What distinguishes each group</a><div class="sb-stage">M2 · Personal dynamics</div><a href="m2_predictability.html" class="sb-link">How predictable is personal change</a><a href="m2_effect_curves.html" class="sb-link">Shape of each trait's effect</a><div class="sb-stage">M3 · Interactions</div><a href="m3_interaction_network.html" class="sb-link">Interaction network</a><a href="m3_strength_heatmap.html" class="sb-link">Interaction strength heatmap</a><a href="m3_family_matrix.html" class="sb-link">Which families interact</a><div class="sb-stage">M4 · Leader types</div><a href="m4_membership_continuum.html" class="sb-link">Leader-type membership</a><a href="m4_silhouette_sweep.html" class="sb-link">Separation by number of types</a><div class="sb-stage">M5 · Composite measures</div><a href="m5_operators.html" class="sb-link">Which operators work</a><a href="m5_replication.html" class="sb-link">Do formulas replicate</a><a href="m5_validated_by_outcome.html" class="sb-link">Validated formulas per outcome</a><a href="m5_top_formulas.html" class="sb-link">Top composite formulas</a><a href="m5_formula_families.html" class="sb-link">What the formulas combine</a></aside><div class="content">
 <header><h1>How the analysis works — plain language</h1><p>Every technical term used in these results, explained without math.</p><div style="margin-top:10px"><span class="badge">reference</span><span class="badge">run 7</span></div></header>
 <main>
 <div class="card"><h2>The five stages</h2><dl>
