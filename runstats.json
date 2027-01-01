@@ -38,5 +38,15 @@
   "m5_psych": 14,
   "m5_best_r2": 0.0665,
   "m3_sig": 190
+ },
+ "10": {
+  "run_id": 10,
+  "method_version": 7,
+  "m5_candidates": 965,
+  "m5_validated": 3,
+  "m5_outcomes": 1,
+  "m5_psych": 2,
+  "m5_best_r2": 0.0152,
+  "m3_sig": 194
  }
 }

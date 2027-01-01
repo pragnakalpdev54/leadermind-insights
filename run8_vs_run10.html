@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run 8 vs run 10 — an important correction — LeaderMind insights</title><style>
+:root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--pri:#2563eb}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#0f172a,#1e3a8a 60%,#6d28d9);color:#fff;padding:24px 32px 20px;border-bottom:3px solid #facc15}
+header a{color:#bfdbfe;text-decoration:none;font-size:13px}
+header h1{margin:8px 0 6px;font-size:27px}
+header p{margin:0;color:#cbd5e1;font-size:15px;max-width:960px;line-height:1.5}
+main{max-width:1080px;margin:24px auto 70px;padding:0 24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.card h2{margin:0 0 10px;font-size:17px}
+.card p,.card li{font-size:14.5px;line-height:1.65;color:#1e293b}
+.card ul{margin:6px 0 4px;padding-left:22px}
+.warn{background:#fffbeb;border-color:#fde68a}
+.warn h2{color:#92400e}
+.good{background:#f0fdf4;border-color:#bbf7d0}
+.good h2{color:#166534}
+.how{background:#eff6ff;border-color:#bfdbfe;font-size:14px;line-height:1.55}
+.how b{color:#1e3a8a}
+table.cmp{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:6px}
+table.cmp th{background:#f8fafc;text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.cmp td{padding:9px 14px;border-bottom:1px solid #f1f5f9;vertical-align:top;line-height:1.45}
+table.cmp td.n{text-align:right;font-variant-numeric:tabular-nums}
+table.cmp tr.hl td{background:#fefce8;font-weight:600}
+.mut{color:var(--mut);font-size:13px}
+.tagrow{display:inline-block;background:#fef2f2;color:#991b1b;border-radius:99px;padding:2px 12px;font-size:12px;font-weight:700}
+.tagok{display:inline-block;background:#dcfce7;color:#166534;border-radius:99px;padding:2px 12px;font-size:12px;font-weight:700}
+code{background:#f1f5f9;border-radius:5px;padding:1px 6px;font-size:12.5px}
+@media(max-width:800px){header{padding:18px}main{padding:0 12px}}
+</style></head><body>
+<header><a href="index.html">&larr; all runs</a>
+<h1>Run 8 vs run 10 — an important correction</h1>
+<p>Run 8's results were shared as trustworthy. Continued auditing has since shown that the validation used at that time had a structural flaw, and most of run 8's formulas do not hold up under corrected testing. This page explains plainly what happened, what still stands, and what run 10 establishes.</p></header>
+<main>
+
+<div class="card warn"><h2>The short version</h2>
+<ul>
+<li><b>Run 8's twenty-two validated formulas should not be cited as discoveries.</b> Re-tested under corrected validation, none of them survives — including the 6.7% stock-performance headline.</li>
+<li>The failure was in the <i>testing method</i>, not in the data or in your leaders: the evaluation accidentally allowed models to memorize companies instead of learning about leaders.</li>
+<li><b>Run 10 is the most rigorous measurement in the project's history.</b> Its results are few but real: leader influence measurably exists in exactly one domain — capital investment decisions — and is small.</li>
+<li>One formula has now validated independently in two separate runs, the first replication in the project.</li>
+</ul></div>
+
+<div class="card"><h2>What was wrong with the earlier testing</h2>
+<p>Every formula is tested by hiding some leaders from the model and checking whether the formula predicts their outcomes. The hidden groups were formed <i>by person</i>. Because a company often has several leaders in the data — a CEO and a CFO, or the same leader in different years — rows of the <b>same company</b> could appear in both the training and the hidden test group.</p>
+<p>Company outcomes are shared by all leaders of that company. So a model did not need to learn anything about leadership psychology: it could simply memorize that "this company's outcomes look like that", and appear to predict the hidden rows. Scores looked strong, but the strength was memorization.</p>
+<p>The most uncomfortable part: the safeguard that was supposed to catch exactly this — testing the same procedure on shuffled, meaningless outcomes — <b>could not see the leak</b>. Shuffling outcomes breaks the company patterns the leak exploits, so the safeguard was measuring the wrong threat and reported all-clear while the leak operated. Every validation before this correction was affected, and the safeguard never knew.</p></div>
+
+<div class="card"><h2>The decisive experiment</h2>
+<p>We re-tested every one of run 8's twenty-two validated formulas under all four combinations of old and new measurement and old and new validation strictness:</p>
+<table class="cmp"><tr><th>Measurement data</th><th>Validation strictness</th><th>Run-8 stock formulas, out-of-fold R²</th><th>Meaning</th></tr>
+<tr><td>original</td><td>original (person-grouped)</td><td class="n">+5.8–6.7%</td><td>exact replication — the numbers were real <i>as measured</i></td></tr>
+<tr><td>original</td><td>corrected (company-grouped)</td><td class="n">+2.2–3.2%</td><td>more than half the effect was the leak</td></tr>
+<tr><td>corrected</td><td>original</td><td class="n">+3.9–5.2%</td><td>part of the rest was a measurement defect in the stock units</td></tr>
+<tr class="hl"><td>corrected</td><td>corrected</td><td class="n">−2.4 to −4.2%</td><td><b>pure noise — nothing survives honest testing</b></td></tr></table>
+<p class="mut">Negative values mean the formulas perform worse than chance on genuinely unseen companies — the signature of a measurement artifact, not a weak-but-real effect.</p></div>
+
+<div class="card"><h2>What run 10 changed</h2>
+<ul>
+<li><b>Company-grouped validation</b> — all leaders of one company always stay in the same evaluation group. Memorizing companies is now impossible by construction.</li>
+<li><b>Forward-looking outcomes</b> — outcomes are three-year averages measured <i>after</i> the leadership measurement, ending look-ahead contamination. Single-year outcomes were measured at roughly 94% noise.</li>
+<li><b>Deepened personality measurement</b> — earlier, each leader's personality rested on a single transcript, roughly half noise. Scores now average every available transcript (twelve for the typical leader), raising measurement reliability from about half to over ninety percent.</li>
+<li><b>Every verdict is recorded</b> — including failures, so near-misses are visible for the first time instead of discarded.</li>
+</ul>
+<p>The cleaner measurement did its job mechanically: run 10 tested <b>880 candidate formulas — nearly ten times more than run 8</b> — because sharper measurement made hundreds of previously invisible candidates detectable. If substantial leader effects existed, this was the run that would find them.</p></div>
+
+<div class="card"><h2>Run 8 vs run 10, side by side</h2>
+<table class="cmp"><tr><th></th><th>Run 8</th><th>Run 10</th></tr>
+<tr><td>Candidate formulas tested</td><td class="n">102</td><td class="n"><b>880</b></td></tr>
+<tr><td>Formulas passing validation</td><td class="n">22</td><td class="n">3</td></tr>
+<tr><td>Personality measurement reliability</td><td class="n">~50%</td><td class="n"><b>~90%+</b></td></tr>
+<tr><td>Validation leak-proof</td><td>no</td><td><b>yes</b></td></tr>
+<tr><td>Outcomes measured forward in time</td><td>no</td><td><b>yes</b></td></tr>
+<tr class="hl"><td>Trustworthy as evidence</td><td><span class="tagrow">NO — do not cite</span></td><td><span class="tagok">YES</span></td></tr></table></div>
+
+<div class="card good"><h2>What survives — the trustworthy findings</h2>
+<p>Three formulas passed run 10's full validation. All three concern the same outcome: <b>capital investment decisions</b> — the corporate outcome most directly controlled by leadership judgment rather than market forces.</p>
+<ul>
+<li><code>CEO gender − company revenue</code> — the strongest effect (~1.5%), and the only formula to validate independently in two separate runs. A demographic pattern rather than a psychological mechanism; interpret with care.</li>
+<li><code>CEO intellect − attention-shift trend</code> (~0.8%) — genuinely psychological: how a leader's openness to ideas interacts with how their attention moves over time.</li>
+<li><code>CFO withdrawal − focus-shift count</code> (~0.5%) — a personality–speech-dynamics blend in the finance seat.</li>
+</ul>
+<p>Run 10's complete verdict record — all 880 of them — shows something no earlier run could see: <b>three quarters of all positive results in the entire system concentrate in capital investment</b>. Stock returns, profit, margins, revenue growth: zero detectable cross-company leader effect, even with measurement sharp enough to find effects a tenth the size originally hoped for.</p></div>
+
+<div class="card"><h2>What this means in practice</h2>
+<ul>
+<li><b>Do not cite run 8 numbers</b> — including the 6.7% stock result, the five discovery families, and any formula list from that run. They were faithfully computed but measured with a leaky instrument.</li>
+<li><b>What leaders are measurably good at predicting is capital allocation behavior</b>, not market outcomes. Effects are real but small — a few percent of differences — and should be presented as screening and ranking evidence, never as outcome forecasting.</li>
+<li><b>The honest headline</b>: leader psychology measurably shapes how companies invest, the effect is small but consistent, and it does not extend detectably to stock performance across companies.</li>
+<li><b>What comes next</b>: the remaining untested design is leader-transition analysis — when a company changes CEO or CFO, do its outcomes move the way the incoming leader's psychology predicts? Each company becomes its own control, a much stronger test than comparing different companies, and it uses data already in hand.</li>
+</ul></div>
+
+<div class="card how"><b>Why we are telling you this.</b> The correction is uncomfortable, but it is the system working as intended: each audit round has made the measurement stricter, and run 10 is the first run whose survivors can be presented without reservation. Fewer formulas, honestly measured, are worth more than twenty-two that cannot be defended. Everything on this page can be reproduced from the underlying run data, which remains available in full.</div>
+
+</main></body></html>

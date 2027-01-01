@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the analysis works — plain language — run 10</title><style>
+:root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--pri:#2563eb}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#0f172a,#1e3a8a 60%,#6d28d9);color:#fff;padding:20px 32px 16px;border-left:1px solid rgba(255,255,255,.08)}
+header .crumb a{color:#bfdbfe;text-decoration:none;font-size:13px}header h1{margin:6px 0 4px;font-size:26px}
+header p{margin:0;color:#cbd5e1;font-size:15px;max-width:900px}
+.badge{display:inline-block;background:rgba(255,255,255,.16);border-radius:99px;padding:2px 10px;font-size:12px;margin-right:6px}
+nav{background:#fff;border-bottom:1px solid var(--line);padding:8px 32px;display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+nav a{font-size:13px;color:var(--mut);text-decoration:none;padding:5px 10px;border-radius:8px}nav a:hover{background:var(--bg)}
+nav a.on{background:var(--pri);color:#fff}nav .sep{width:1px;background:var(--line);margin:0 4px}@media(max-width:800px){nav{flex-wrap:nowrap;overflow-x:auto}nav a{white-space:nowrap}header{padding:18px}main{padding:0 12px}}
+main{max-width:1280px;margin:20px auto 60px;padding:0 24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.how{background:#eff6ff;border-color:#bfdbfe;font-size:14px;line-height:1.5}.how b{color:#1e3a8a}
+.card h2{margin:0 0 10px;font-size:16px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tools input,.tools select{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px}
+.tools input{flex:1;min-width:200px}.tools button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer}
+.tools button:hover{background:var(--bg)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}th{background:#f8fafc;text-align:left;padding:9px 12px;cursor:pointer;white-space:nowrap;user-select:none;border-bottom:1px solid var(--line)}
+th.n{text-align:right}
+th:hover{background:#eef2f7}td{padding:8px 12px;border-bottom:1px solid #f1f5f9}tr:hover td{background:#f8fafc}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pg{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--mut);flex-wrap:wrap;gap:8px}
+.pg .b button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;margin-left:4px;cursor:pointer}
+.pg .b button:disabled{opacity:.4;cursor:default}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;background:#dcfce7;color:#166534}.pill.no{background:#f1f5f9;color:#64748b}
+/* clickable affordances — everything clickable shows a pointer */
+a,th,summary,button,.g,.sb-link,[onclick]{cursor:pointer}
+/* plotly native dropdowns render transparent in this layout — replaced by custom selects */
+.updatemenu-container{display:none!important}
+.dmsel-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 6px}
+.dmsel-wrap label{font-size:12.5px;color:var(--mut);font-weight:600}
+.dmsel{border:1.5px solid #64748b;border-radius:8px;padding:7px 10px;font-size:13px;background:#fff;color:var(--ink);cursor:pointer;max-width:340px}
+.dmsel:hover{border-color:var(--pri)}
+/* full-width top header: brand column aligns above the sidebar */
+.topbar{background:linear-gradient(120deg,#0f172a,#1e3a8a 60%,#6d28d9);color:#fff;display:flex;align-items:stretch;border-bottom:3px solid #facc15}
+.tb-brand{width:264px;flex-shrink:0;padding:18px 16px 14px;border-right:1px solid rgba(255,255,255,.14)}
+.tb-brand a{text-decoration:none;color:#fff}
+.tb-title{flex:1;min-width:0;padding:18px 32px 16px}
+.tb-title h1{margin:0 0 4px;font-size:24px}
+.tb-title p{margin:0;color:#cbd5e1;font-size:14.5px;max-width:900px}
+.tb-badges{margin-top:9px}
+/* sidebar layout */
+.wrap{display:flex;min-height:100vh}
+aside.sb{width:264px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow-y:auto;padding:12px 12px 40px}
+.content{flex:1;min-width:0}
+.sb-brand{background:linear-gradient(135deg,#0f172a,#1e3a8a 55%,#6d28d9);color:#fff;margin:-16px -12px 12px;padding:20px 16px 16px;border-bottom:3px solid #facc15}
+.sb-brand a{text-decoration:none;color:#fff}
+.sb-brand-title{display:block;font-size:19px;font-weight:800;letter-spacing:.01em;line-height:1.1}
+.sb-brand-sub{display:block;font-size:11.5px;color:#c7d2fe;margin-top:2px;letter-spacing:.04em}
+.sb-brand-run{display:inline-block;margin-top:10px;background:rgba(255,255,255,.16);border-radius:99px;padding:2px 12px;font-size:12px;font-weight:600}
+.sb-brand-back{display:block;font-size:11px;color:#93c5fd;margin-top:5px}
+.sb-home{display:inline-block;font-size:13px;color:var(--pri);text-decoration:none;font-weight:600;margin-bottom:4px}
+.sb-run{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;margin:2px 0 8px;padding:0 8px}
+.sb-stage{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;margin:16px 0 4px;padding:0 8px;border-top:1px solid var(--line);padding-top:12px}
+.sb-link{display:block;font-size:13.5px;color:#334155;text-decoration:none;padding:6px 10px;border-radius:8px;line-height:1.3;transition:background .12s}
+.sb-link:hover{background:var(--bg)}
+.sb-link.on{background:var(--pri);color:#fff;font-weight:600}
+@media(max-width:900px){
+.topbar{flex-direction:column}.tb-brand{width:100%;border-right:none;border-bottom:1px solid rgba(255,255,255,.14)}.tb-title{padding:14px 18px}
+.wrap{flex-direction:column}
+aside.sb{width:100%;height:auto;position:static;border-right:none;border-bottom:1px solid var(--line);padding:0 12px 10px}
+.sb-brand{margin:0 -12px 10px}
+.sb-stage{margin:8px 0 2px;padding-top:6px}
+main{padding:0 12px}
+}
+dl{margin:0}dt{font-weight:600;margin-top:14px}dd{margin:4px 0 0 0;color:#334155;line-height:1.55;font-size:14px}</style></head><body>
+<div class="topbar"><div class="tb-brand"><a href="../index.html"><span class="sb-brand-title">LeaderMind</span>
+<span class="sb-brand-sub">data-mining insights</span><span class="sb-brand-back">&larr; all runs</span></a>
+<span class="sb-brand-run">run 10</span></div>
+<div class="tb-title"><h1>How the analysis works — plain language</h1><p>Every technical term used in these results, explained without math.</p><div class="tb-badges"><span class="badge">reference</span><span class="badge">run 10</span></div></div></div>
+<div class="wrap"><aside class="sb"><a href="index.html" class="sb-link"><b>Run home</b></a><div class="sb-stage">★ · Orientation</div><a href="run_overview.html" class="sb-link">Run overview — headline findings</a><a href="methodology.html" class="sb-link on">How the analysis works — plain language</a><div class="sb-stage">M1 · Group drivers</div><a href="m1_accuracy_vs_chance.html" class="sb-link">Group separation vs chance</a><a href="m1_drivers_by_group.html" class="sb-link">What distinguishes each group</a><div class="sb-stage">M2 · Personal dynamics</div><a href="m2_predictability.html" class="sb-link">How predictable is personal change</a><a href="m2_effect_curves.html" class="sb-link">Shape of each trait's effect</a><div class="sb-stage">M3 · Interactions</div><a href="m3_interaction_network.html" class="sb-link">Interaction network</a><a href="m3_strength_heatmap.html" class="sb-link">Interaction strength heatmap</a><a href="m3_family_matrix.html" class="sb-link">Which families interact</a><div class="sb-stage">M4 · Leader types</div><a href="m4_membership_continuum.html" class="sb-link">Leader-type membership</a><a href="m4_silhouette_sweep.html" class="sb-link">Separation by number of types</a><div class="sb-stage">M5 · Composite measures</div><a href="m5_operators.html" class="sb-link">Which operators work</a><a href="m5_replication.html" class="sb-link">Do formulas replicate</a><a href="m5_validated_by_outcome.html" class="sb-link">Validated formulas per outcome</a><a href="m5_top_formulas.html" class="sb-link">Top composite formulas</a><a href="m5_formula_families.html" class="sb-link">What the formulas combine</a></aside><div class="content">
+<main>
+<div class="card"><h2>The five stages</h2><dl>
+<dt>M1 — Group drivers</dt><dd>If we split leaders into groups (for example the most narcissistic sixth vs everyone else), can a model tell the groups apart from their measurable traits — and which traits does it rely on? This tests whether group membership carries a consistent psychological signature.</dd>
+<dt>M2 — Personal dynamics</dt><dd>Leaders change over time — their careers have shape (direction, volatility, reversals). This stage asks how much of that shape is predictable from personality and context. The score is R²: the share of real differences explained. Zero means no better than guessing the average; negative means worse than guessing — an honest null.</dd>
+<dt>M3 — Interactions</dt><dd>Sometimes a trait only matters in combination — for example conscientiousness may matter only in profitable companies. This stage tests variable pairs for interaction strength (the H-statistic: how much of the outcome's pattern is non-additive). Crucially, every candidate is then re-tested against shuffled noise; only pairs stronger than 95% of pure noise count as significant.</dd>
+<dt>M4 — Leader types</dt><dd>Do leaders cluster into natural types? The machine tries grouping at every granularity and measures separation quality (silhouette score: 0 means no separation at all, 1 means perfect separation; real types need roughly 0.3 or more).</dd>
+<dt>M5 — Composite measures</dt><dd>Can arithmetic combinations of measurements — ratios, differences, products — predict business outcomes? In the latest run, validation is strict: leaders are divided into four rotating groups before anything begins; every formula is always tested on leaders its model never saw during training A formula validates only if it predicts those unseen leaders better than 99% of what the identical procedure achieves on deliberately shuffled nonsense data (the placebo benchmark), better than every one of its own ingredients alone, and beyond a minimum effect size. Ingredients are placed on a shared scale before combining, and outcomes are mathematically robust to extreme outlier companies.</dd>
+</dl></div>
+<div class="card"><h2>Terms you will see</h2><dl>
+<dt>H-statistic</dt><dd>Interaction strength, 0 to 1. Above ~0.3 is a strong interaction. Values are only meaningful alongside the significance flag.</dd>
+<dt>Significant / beats noise</dt><dd>The pattern is stronger than what random shuffling of the data produces 95% of the time. It is a noise filter, not proof of causation.</dd>
+<dt>Placebo validation</dt><dd>The same idea as drug trials: the entire analysis is re-run on deliberately meaningless shuffled data, and a result only counts if it beats what that nonsense data achieves. In the latest run, composite formulas additionally prove themselves on leaders the analysis never saw during discovery — four rotating person-groups, fixed before anything begins, so every evaluation uses unseen leaders.</dd>
+<dt>R² (R-squared)</dt><dd>Share of real-world differences explained. 0.10 means 10% — modest but real for human-behavior data. Negative means the prediction is worse than guessing the average.</dd>
+<dt>Balanced accuracy / chance</dt><dd>How often the model correctly assigns leaders to groups, adjusted so random guessing scores the grey baseline. Blue beyond grey is the real signal.</dd>
+<dt>Silhouette</dt><dd>How cleanly separated groups are. Near zero means everyone overlaps everyone — a continuum.</dd>
+<dt>Validated formula</dt><dd>A composite measure that predicts an outcome better than its own ingredients do alone. Replication across multiple outcomes is what separates signal from luck.</dd>
+<dt>Permutation importance</dt><dd>How much the model's accuracy drops when one measurement is scrambled — the practical meaning of "this trait mattered".</dd>
+</dl></div>
+<div class="card"><h2>How much confidence each result deserves</h2><dl>
+<dt>Strongest</dt><dd>Findings replicated across independent runs (the leadership continuum; the honest predictability ceiling of career direction) and formulas validated across multiple business outcomes.</dd>
+<dt>Moderate</dt><dd>Significant interactions — real statistical signal, but a noise filter is not causation, and many are context-specific by nature.</dd>
+<dt>Weakest / handle with care</dt><dd>Any single-run, single-outcome result; subgroup accuracies where the group's own defining trait was available to the model (marked circular); ratio formulas dividing by small values, which amplify noise.</dd>
+</dl></div>
+</main></div></div></body></html>
